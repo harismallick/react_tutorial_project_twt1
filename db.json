@@ -27,6 +27,21 @@
       "price": "45",
       "type": "test4",
       "brand": "test4"
+    },
+    {
+      "id": "6bd9",
+      "name": "test5",
+      "price": "6",
+      "type": "test5",
+      "brand": "test5"
+    },
+    {
+      "id": "8ed2",
+      "name": "banana",
+      "price": "2.99",
+      "type": "fruit",
+      "brand": "local"
     }
-  ]
+  ],
+  "$schema": "./node_modules/json-server/schema.json"
 }

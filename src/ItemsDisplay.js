@@ -1,5 +1,5 @@
 
-function ItemsDisplay({ items }) {
+function ItemsDisplay({ items, itemDeleteCallback }) {
   const displayItem = (item) => {
     return (
       <tr key={item.id}>
@@ -8,6 +8,7 @@ function ItemsDisplay({ items }) {
         <td>{item.price}</td>
         <td>{item.type}</td>
         <td>{item.brand}</td>
+        <td><button className="btn btn-danger" onClick={() => {itemDeleteCallback(item)}}>Delete Item</button></td>
       </tr>
     );
   }
@@ -25,6 +26,7 @@ function ItemsDisplay({ items }) {
               <th scope="col">Price</th>
               <th scope="col">Type</th>
               <th scope="col">Brand</th>
+              <th scope="col">Delete</th>
             </tr>
           </thead>
           <tbody>

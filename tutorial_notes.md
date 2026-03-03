@@ -110,4 +110,21 @@ const [example, setExample] = useState("default value");
 
 - When using a map function to iterate through a list and add items as elements in the DOM, each element tag used MUST have a unique ID as the *key*.
 - Otherwise react will throw an error.
-- 
+
+### Video 11: useEffect
+
+- Effects let you "synchronize" your component with external systems like APIs, the browser DOM, or timers.
+- Can put conditionals on the render to only render one certain elements change in the DOM.
+- useEffect hook's outer most function **cannot** be an async function. Why?
+```
+In React, the useEffect hook expects its callback to return one of two things:
+
+Nothing (undefined).
+
+A cleanup function (often called destroy internally by React).
+
+When you mark the effect callback as async, it automatically returns a Promise. React tries to treat that Promise as a cleanup function. When the component rerenders or unmounts, React tries to "call" that Promise as if it were a function, fails, and throws the destroy is not a function error.
+```
+
+- So, if you need an asynchronous task to be performed by the Effect hook, then declare the async function outside the effect or as a helper function inside the Effect.
+

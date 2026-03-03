@@ -1,5 +1,5 @@
 // import './App.css';
-import { useState } from "react";
+import { useState, useEffect } from "react";
 import SearchBar from "./SearchBar";
 import AddItem from "./AddItem";
 import ItemsDisplay from "./ItemsDisplay";
@@ -34,6 +34,19 @@ function App() {
     console.log(inventoryItems);
   };
 
+  const deleteItem = async (item) => {
+    const items = inventoryItems.items;
+    const requestOptions = {
+      method: "DELETE"
+    };
+    let response = await fetch(`http://localhost:3001/items/${item.id}`, requestOptions);
+    if (response.ok) {
+      fetchInventory();
+    } else {
+      console.log("Failed to delete item from inventory.");
+    }
+  }
+
   const filterData = (data) => {
     // If no search name is provided, show everything
     if (!searchData.name && !searchData.price && !searchData.brand && !searchData.type) {
@@ -56,6 +69,27 @@ function App() {
       return true; // Item passed all active filters
     });
   }
+
+  useEffect(() => {
+    console.log("Use effect hook rendered.");
+
+    return () => {console.log("useEffect cleanup before next render.");}
+  }, [inventoryItems]);
+
+  const fetchInventory = async () => {
+    try {
+      let response = await fetch("http://localhost:3001/items");
+      let dbItems = await response.json();
+      setInventoryItems({ items: dbItems});
+    } catch (error) {
+      console.log("Failed to fetch items:\n", error);
+    }
+  }
+
+  useEffect(() => {
+    fetchInventory();
+  }, []);
+
   return (
     <div className="container">
       <div className="row mt-3">
@@ -65,7 +99,7 @@ function App() {
         <AddItem callback={updateInventory}/>
       </div>
       <div className="row mt-3">
-        <ItemsDisplay items={filterData(inventoryItems["items"])} />
+        <ItemsDisplay items={filterData(inventoryItems["items"])} itemDeleteCallback={deleteItem} />
       </div>
     </div>
   );
