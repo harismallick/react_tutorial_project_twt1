@@ -1,0 +1,32 @@
+{
+  "items": [
+    {
+      "id": "935d",
+      "name": "test",
+      "price": "5",
+      "type": "test",
+      "brand": "test"
+    },
+    {
+      "id": "a6d0",
+      "name": "test2",
+      "price": "7",
+      "type": "test2",
+      "brand": "test2"
+    },
+    {
+      "id": "a5fa",
+      "name": "test3",
+      "price": "77",
+      "type": "test3",
+      "brand": "test3"
+    },
+    {
+      "id": "a14e",
+      "name": "test4",
+      "price": "45",
+      "type": "test4",
+      "brand": "test4"
+    }
+  ]
+}
